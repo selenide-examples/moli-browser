@@ -27,6 +27,10 @@ test {
   outputs.upToDateWhen { false }
   testLogging {
     events 'passed', 'failed'
+    exceptionFormat = 'full'
+    showCauses = true
+    showStackTraces = true
+    stackTraceFilters = ['entryPoint']
     showStandardStreams = true
   }
 }
