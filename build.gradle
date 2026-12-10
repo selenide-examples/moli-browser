@@ -1,0 +1,32 @@
+plugins {
+  id 'java'
+}
+
+defaultTasks 'test'
+
+repositories {
+  mavenCentral()
+}
+
+dependencies {
+  testImplementation 'com.codeborne:selenide:7.19.3'
+  testImplementation platform('org.junit:junit-bom:6.1.3')
+  testImplementation 'org.junit.jupiter:junit-jupiter'
+  testImplementation 'org.assertj:assertj-core:3.27.7'
+  testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+  testRuntimeOnly 'org.slf4j:slf4j-simple:2.0.20'
+}
+
+tasks.withType(JavaCompile).configureEach {
+  options.release = 17
+}
+
+test {
+  useJUnitPlatform()
+  // The Moli server runs outside Gradle and may change between runs.
+  outputs.upToDateWhen { false }
+  testLogging {
+    events 'passed', 'failed'
+    showStandardStreams = true
+  }
+}

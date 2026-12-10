@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Library desk</title>
+</head>
+<body>
+  <label for="book">Book title</label>
+  <input id="book">
+  <button id="reserve" type="button">Reserve</button>
+  <p id="status" role="status">No reservations</p>
+
+  <script>
+    const book = document.querySelector('#book');
+    const confirmation = document.querySelector('#status');
+
+    document.querySelector('#reserve').addEventListener('click', () => {
+      const title = book.value;
+      setTimeout(() => {
+        confirmation.textContent = 'Reserved: ' + title;
+      }, 750);
+    });
+  </script>
+</body>
+</html>
